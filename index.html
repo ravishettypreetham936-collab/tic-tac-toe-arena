@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tic Tac Toe Arena — play locally or challenge an intelligent AI.">
+  <title>Tic Tac Toe Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>TIC TAC TOE <b>ARENA</b></span></a>
+      <div class="top-actions"><span class="status-dot"></span><span class="status-label">READY TO PLAY</span><button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">☼</button></div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">THE CLASSIC, REIMAGINED</p>
+      <h1>Make your <span>move.</span></h1>
+      <p class="hero-copy">A little strategy. A little rivalry. A lot of fun.</p>
+    </section>
+
+    <section class="game-layout">
+      <aside class="panel settings-panel">
+        <div class="panel-heading"><div><p class="eyebrow">GAME SETUP</p><h2>Choose your mode</h2></div><span class="heading-icon">⚙</span></div>
+        <div class="field-label">PLAY MODE</div>
+        <div class="segmented" role="group" aria-label="Play mode">
+          <button class="segment active" data-mode="ai">VS COMPUTER</button>
+          <button class="segment" data-mode="local">2 PLAYERS</button>
+        </div>
+        <div id="difficultyWrap">
+          <div class="field-label">AI DIFFICULTY</div>
+          <select id="difficulty" class="select-control">
+            <option value="easy">Easy · Friendly</option>
+            <option value="medium" selected>Medium · Tactical</option>
+            <option value="hard">Hard · Unbeatable</option>
+          </select>
+        </div>
+        <div class="divider"></div>
+        <div class="field-label">YOUR SYMBOL</div>
+        <div class="symbol-picker">
+          <button class="symbol-choice selected" data-symbol="X" aria-label="Play as X"><span class="x-symbol">×</span><small>PLAYER X</small></button>
+          <button class="symbol-choice" data-symbol="O" aria-label="Play as O"><span class="o-symbol">○</span><small>PLAYER O</small></button>
+        </div>
+        <div class="tip-card"><span>✦</span><div><b>Pro tip</b><p>Control the center and corners to create more winning opportunities.</p></div></div>
+      </aside>
+
+      <section class="panel board-panel">
+        <div class="board-topline">
+          <div><p class="eyebrow">CURRENT MATCH</p><h2 id="modeTitle">You vs Computer</h2></div>
+          <span class="round-pill" id="roundLabel">ROUND 01</span>
+        </div>
+        <div class="turn-banner" id="turnBanner"><span class="turn-symbol x-symbol" id="turnSymbol">×</span><span id="turnText">Your turn</span><span class="turn-pulse"></span></div>
+        <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+          <button class="cell" data-index="0" role="gridcell" aria-label="Top left"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="Top center"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="Top right"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="Middle left"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="Center"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="Middle right"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="Bottom left"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="Bottom center"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="Bottom right"></button>
+        </div>
+        <div class="board-actions"><button class="btn btn-primary" id="newRoundBtn"><span>↻</span> NEW ROUND</button><button class="btn btn-ghost" id="resetBtn">RESET SCORES</button></div>
+        <p class="keyboard-hint">TIP: Use your mouse or tap a square to play.</p>
+      </section>
+
+      <aside class="panel stats-panel">
+        <div class="panel-heading"><div><p class="eyebrow">MATCH OVERVIEW</p><h2>Scoreboard</h2></div><span class="heading-icon">▤</span></div>
+        <div class="score-grid">
+          <div class="score-card"><span class="score-symbol x-symbol">×</span><small>PLAYER X</small><strong id="scoreX">0</strong></div>
+          <div class="score-card"><span class="score-symbol o-symbol">○</span><small>PLAYER O</small><strong id="scoreO">0</strong></div>
+          <div class="score-card draw-card"><span class="score-symbol">＝</span><small>DRAWS</small><strong id="scoreDraw">0</strong></div>
+        </div>
+        <div class="divider"></div>
+        <div class="history-heading"><span class="field-label">RECENT MATCHES</span><button id="clearHistoryBtn" class="text-btn">CLEAR</button></div>
+        <div id="historyList" class="history-list"><p class="empty-history">Your match history will appear here.</p></div>
+        <div class="win-rate"><div><span>PLAYER X WIN RATE</span><b id="winRate">0%</b></div><div class="progress-track"><span id="winRateBar"></span></div></div>
+      </aside>
+    </section>
+    <footer><span>© 2026 TIC TAC TOE ARENA</span><span>BUILT FOR STRATEGY & FUN</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/ai.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
